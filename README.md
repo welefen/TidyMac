@@ -8,9 +8,9 @@
 
 TidyMac is a native SwiftUI macOS app: it scans system caches and developer junk, uninstalls apps together with leftovers, finds large files, shows where your disk space went with Space Lens, and monitors CPU, GPU, memory and network use by app. It supports light/dark appearance and follows the system by default. All file analysis happens locally; the only network telemetry is anonymous usage events (see [Anonymous Analytics](#anonymous-analytics)). Cleaned items are **moved to the Trash by default**, and sensitive locations such as system folders, Keychains, and the Photos library are hard-protected.
 
-[![Download TidyMac](https://img.shields.io/badge/Download-TidyMac%201.3.1%20for%20macOS-2ea44f?style=flat&logo=apple&logoColor=white)](https://github.com/welefen/TidyMac/raw/main/updates/TidyMac-1.3.1.zip)
+[![Download TidyMac](https://img.shields.io/badge/Download-TidyMac%201.3.2%20for%20macOS-2ea44f?style=flat&logo=apple&logoColor=white)](https://github.com/welefen/TidyMac/raw/main/updates/TidyMac-1.3.2.zip)
 
-Also available as a [DMG disk image](https://github.com/welefen/TidyMac/raw/main/updates/TidyMac-1.3.1.dmg).
+Also available as a [DMG disk image](https://github.com/welefen/TidyMac/raw/main/updates/TidyMac-1.3.2.dmg).
 
 ## Features
 
@@ -116,7 +116,7 @@ All screenshots are generated from `--demo` data, never touch real user files, a
 
 ## Quick Start
 
-Requirements: macOS 14+, Apple Silicon (the current build is arm64), and Command Line Tools (full Xcode is not required).
+Requirements: macOS 14+, an Apple Silicon or Intel Mac (universal build), and Command Line Tools (full Xcode is not required).
 
 ```bash
 # 1. Generate the app icon (optional; the icns is already in the repo)
@@ -184,13 +184,13 @@ Build artifacts:
 
 - `build/TidyMac.app` — runnable app
 - `build/tidymac-cli` — headless diagnostic/self-test tool
-- `dist/TidyMac-1.3.1.dmg` — disk image (drag into Applications)
-- `dist/TidyMac-1.3.1.zip` — distribution ZIP (ad-hoc signed; unzip and drag into Applications)
+- `dist/TidyMac-1.3.2.dmg` — disk image (drag into Applications)
+- `dist/TidyMac-1.3.2.zip` — distribution ZIP (ad-hoc signed; unzip and drag into Applications)
 - `dist/SHA256SUMS.txt` — checksums
 
 ## Verification
 
-- `./build.sh`: Swift 5 mode, 42 source files, zero-warning build (arm64 / macOS 14+)
+- `./build.sh`: Swift 5 mode, 42 source files, zero-warning universal build (arm64 + x86_64 / macOS 14+)
 - `build/tidymac-cli selftest`: **15/15 passed** (safety policy, size calculation, temp directory cleanup, protected paths, exclusions, special Trash handling)
 - Real read-only scan: **3.7 s**, found **17.42 GB / 29 items** (user cache 12.91 GB, logs 111.7 MB, package-manager cache 2.15 GB, Chrome cache 2.24 GB)
 - CLI engine runs: `apps` 12 apps / 2.8 s; `large --min 200` 11 files / 13.06 GB; `lens ~ 2` 73.24 GB / about 14 s

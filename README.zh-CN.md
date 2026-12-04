@@ -8,9 +8,9 @@
 
 TidyMac 是一个原生 SwiftUI macOS 应用：扫描系统缓存与开发者垃圾、彻底卸载应用、寻找大文件、用空间透镜看清磁盘去向，并实时监控各 App 的 CPU、GPU、内存与网络占用。支持浅色 / 深色外观并跟随系统，所有文件分析都在本机完成，仅上报匿名功能使用统计（详见[匿名使用统计](#匿名使用统计)）；**默认移入废纸篓**，并对系统目录、钥匙串、照片图库等路径做硬性保护。
 
-[![Download TidyMac](https://img.shields.io/badge/Download-TidyMac%201.3.1%20for%20macOS-2ea44f?style=flat&logo=apple&logoColor=white)](https://github.com/welefen/TidyMac/raw/main/updates/TidyMac-1.3.1.zip)
+[![Download TidyMac](https://img.shields.io/badge/Download-TidyMac%201.3.2%20for%20macOS-2ea44f?style=flat&logo=apple&logoColor=white)](https://github.com/welefen/TidyMac/raw/main/updates/TidyMac-1.3.2.zip)
 
-也可以下载 [DMG 磁盘映像](https://github.com/welefen/TidyMac/raw/main/updates/TidyMac-1.3.1.dmg)。
+也可以下载 [DMG 磁盘映像](https://github.com/welefen/TidyMac/raw/main/updates/TidyMac-1.3.2.dmg)。
 
 ## 功能
 
@@ -116,7 +116,7 @@ TidyMac 是一个原生 SwiftUI macOS 应用：扫描系统缓存与开发者垃
 
 ## 快速开始
 
-环境要求：macOS 14+、Apple Silicon（当前构建为 arm64）、Command Line Tools（无需完整 Xcode）。
+环境要求：macOS 14+、Apple Silicon 或 Intel Mac（通用二进制构建）、Command Line Tools（无需完整 Xcode）。
 
 ```bash
 # 1. 生成应用图标（可选，仓库已包含 icns）
@@ -184,13 +184,13 @@ build/tidymac-cli selftest      # 安全策略 / 大小计算 / 清理逻辑自�
 
 - `build/TidyMac.app` — 可直接运行的应用
 - `build/tidymac-cli` — 无界面诊断/自检工具
-- `dist/TidyMac-1.3.1.dmg` — 磁盘映像（拖入「应用程序」安装）
-- `dist/TidyMac-1.3.1.zip` — 分发压缩包（ad-hoc 签名，解压后拖入「应用程序」）
+- `dist/TidyMac-1.3.2.dmg` — 磁盘映像（拖入「应用程序」安装）
+- `dist/TidyMac-1.3.2.zip` — 分发压缩包（ad-hoc 签名，解压后拖入「应用程序」）
 - `dist/SHA256SUMS.txt` — 校验和
 
 ## 验证结果
 
-- `./build.sh`：Swift 5 模式、42 个源文件，无 warning 构建通过（arm64 / macOS 14+）
+- `./build.sh`：Swift 5 模式、42 个源文件，无 warning 通用构建通过（arm64 + x86_64 / macOS 14+）
 - `build/tidymac-cli selftest`：**15/15 通过**（安全策略、大小计算、临时目录清理、受保护路径、排除项、废纸篓特殊分支）
 - 真实只读扫描：**3.7 秒**，发现 **17.42 GB / 29 项**（用户缓存 12.91 GB、日志 111.7 MB、包管理器缓存 2.15 GB、Chrome 缓存 2.24 GB）
 - 引擎 CLI 实测：`apps` 12 个应用 / 2.8s；`large --min 200` 11 个文件 / 13.06 GB；`lens ~ 2` 73.24 GB / 约 14s

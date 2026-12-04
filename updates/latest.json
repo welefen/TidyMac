@@ -1,6 +1,6 @@
 {
-  "version": "1.3.1",
-  "downloadURL": "https://raw.githubusercontent.com/welefen/TidyMac/main/updates/TidyMac-1.3.1.zip",
-  "sha256": "5195ccc79e98b209ee2b007e3dab0682c5d50061dc9e6d06ceec7542546c4a55",
-  "releaseNotes": "TidyMac 1.3.1"
+  "version": "1.3.2",
+  "downloadURL": "https://raw.githubusercontent.com/welefen/TidyMac/main/updates/TidyMac-1.3.2.zip",
+  "sha256": "c731138f97162c893ed62184ab3ebe003de68374b666ed6f62bdf379d91e0e10",
+  "releaseNotes": "TidyMac 1.3.2 · Universal (Apple Silicon + Intel)"
 }
