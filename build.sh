@@ -31,16 +31,28 @@ printf 'APPL????' > "$APP/Contents/PkgInfo"
 APP_SOURCES=()
 while IFS= read -r file; do APP_SOURCES+=("$file"); done < <(find Sources/App Sources/Core Sources/UI Sources/Vendor -name '*.swift' -print | sort)
 
-echo "▸ Compiling TidyMac.app (${#APP_SOURCES[@]} files)"
-SWIFT_MODULE_CACHE_PATH="$CACHE" CLANG_MODULE_CACHE_PATH="$CACHE" TMPDIR="$TMP" \
-  swiftc -sdk "$SDK" \
-    -module-cache-path "$CACHE" \
-    -target arm64-apple-macosx14.0 \
-    -swift-version 5 \
-    -parse-as-library \
-    -O \
-    -o "$APP/Contents/MacOS/TidyMac" \
-    "${APP_SOURCES[@]}"
+ARCHS="${TIDYMAC_ARCHS:-arm64 x86_64}"
+read -r -a ARCH_LIST <<< "$ARCHS"
+APP_BINARIES=()
+echo "▸ Compiling TidyMac.app (${#APP_SOURCES[@]} files, ${ARCHS})"
+for arch in "${ARCH_LIST[@]}"; do
+  out="$TMP/TidyMac-$arch"
+  SWIFT_MODULE_CACHE_PATH="$CACHE" CLANG_MODULE_CACHE_PATH="$CACHE" TMPDIR="$TMP" \
+    swiftc -sdk "$SDK" \
+      -module-cache-path "$CACHE" \
+      -target "${arch}-apple-macosx14.0" \
+      -swift-version 5 \
+      -parse-as-library \
+      -O \
+      -o "$out" \
+      "${APP_SOURCES[@]}"
+  APP_BINARIES+=("$out")
+done
+if (( ${#APP_BINARIES[@]} > 1 )); then
+  lipo -create "${APP_BINARIES[@]}" -output "$APP/Contents/MacOS/TidyMac"
+else
+  cp "${APP_BINARIES[0]}" "$APP/Contents/MacOS/TidyMac"
+fi
 
 # Use a stable local signing identity when available so macOS keeps the app's
 # menu bar (StatusKit) registration across rebuilds. Fall back to ad-hoc signing.
@@ -55,15 +67,25 @@ echo "▸ Built $APP"
 # Headless CLI for scanning, diagnostics and self-tests.
 CORE_SOURCES=()
 while IFS= read -r file; do CORE_SOURCES+=("$file"); done < <(find Sources/Core Sources/Vendor -name '*.swift' -print | sort)
-SWIFT_MODULE_CACHE_PATH="$CACHE" CLANG_MODULE_CACHE_PATH="$CACHE" TMPDIR="$TMP" \
-  swiftc -sdk "$SDK" \
-    -module-cache-path "$CACHE" \
-    -target arm64-apple-macosx14.0 \
-    -swift-version 5 \
-    -parse-as-library \
-    -O \
-    -o "$BUILD_DIR/tidymac-cli" \
-    "${CORE_SOURCES[@]}" Sources/CLI/main.swift
+CLI_BINARIES=()
+for arch in "${ARCH_LIST[@]}"; do
+  out="$TMP/tidymac-cli-$arch"
+  SWIFT_MODULE_CACHE_PATH="$CACHE" CLANG_MODULE_CACHE_PATH="$CACHE" TMPDIR="$TMP" \
+    swiftc -sdk "$SDK" \
+      -module-cache-path "$CACHE" \
+      -target "${arch}-apple-macosx14.0" \
+      -swift-version 5 \
+      -parse-as-library \
+      -O \
+      -o "$out" \
+      "${CORE_SOURCES[@]}" Sources/CLI/main.swift
+  CLI_BINARIES+=("$out")
+done
+if (( ${#CLI_BINARIES[@]} > 1 )); then
+  lipo -create "${CLI_BINARIES[@]}" -output "$BUILD_DIR/tidymac-cli"
+else
+  cp "${CLI_BINARIES[0]}" "$BUILD_DIR/tidymac-cli"
+fi
 
 echo "▸ Built $BUILD_DIR/tidymac-cli"
 echo "▸ Done. Launch with: open $BUILD_DIR/TidyMac.app"
